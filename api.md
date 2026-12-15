@@ -86,13 +86,13 @@ Types:
 
 - <code><a href="./src/resources/v3/encryption.ts">EncryptionDecryptResponse</a></code>
 - <code><a href="./src/resources/v3/encryption.ts">EncryptionEncryptResponse</a></code>
-- <code><a href="./src/resources/v3/encryption.ts">EncryptionSwapResponse</a></code>
+- <code><a href="./src/resources/v3/encryption.ts">EncryptionSwapingResponse</a></code>
 
 Methods:
 
 - <code title="post /v3/encryption/{proxy}/decrypt">client.v3.encryption.<a href="./src/resources/v3/encryption.ts">decrypt</a>(proxy, { ...params }) -> EncryptionDecryptResponse</code>
 - <code title="post /v3/encryption/{proxy}/encrypt">client.v3.encryption.<a href="./src/resources/v3/encryption.ts">encrypt</a>(proxy, { ...params }) -> EncryptionEncryptResponse</code>
-- <code title="post /v3/encryption/{proxy}/swap/{targetProxy}">client.v3.encryption.<a href="./src/resources/v3/encryption.ts">swap</a>(targetProxy, { ...params }) -> EncryptionSwapResponse</code>
+- <code title="post /v3/encryption/{proxy}/swap/{targetProxy}">client.v3.encryption.<a href="./src/resources/v3/encryption.ts">swaping</a>(targetProxy, { ...params }) -> EncryptionSwapingResponse</code>
 
 ## Classifications
 
