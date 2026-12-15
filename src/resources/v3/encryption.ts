@@ -86,11 +86,67 @@ export class Encryption extends APIResource {
       ]),
     });
   }
+
+  /**
+   * Decrypts up to 100 strings with the source encryption configuration and encrypts
+   * them again with the target encryption configuration. Each string keeps the
+   * classification it was encrypted with, and the caller must have access to that
+   * classification. A string that fails does not stop the others: it is returned as
+   * null in "data" and reported in "errors" by its index in the request. The
+   * x-qanapi-classification and x-qanapi-destination headers are not used by this
+   * endpoint.
+   *
+   * @example
+   * ```ts
+   * const response = await client.v3.encryption.swap(
+   *   'targetProxy',
+   *   {
+   *     proxy: 'proxy',
+   *     data: [
+   *       'qanapi:MQ:MDFreWVwc2hkMjE2d2N2dHlyZ3NtbXR0M2M:Un9XLlZVXEhQVK/+MiOAiw:$',
+   *       'qanapi:MQ:MDFreWVwc2hkOTUwMTkwejUya3I5eHM4OGI:F9ArUSbZ9qrfjX7zN+Fk/Q:$',
+   *       'qanapi:not-a-valid-encrypted-string',
+   *     ],
+   *   },
+   * );
+   * ```
+   */
+  swap(
+    targetProxy: string,
+    params: EncryptionSwapParams,
+    options?: RequestOptions,
+  ): APIPromise<EncryptionSwapResponse> {
+    const { proxy, ...body } = params;
+    return this._client.post(path`/v3/encryption/${proxy}/swap/${targetProxy}`, { body, ...options });
+  }
 }
 
 export type EncryptionDecryptResponse = { [key: string]: unknown };
 
 export type EncryptionEncryptResponse = { [key: string]: unknown };
+
+export interface EncryptionSwapResponse {
+  /**
+   * The swapped strings in the same order as the request. A failed string is null.
+   */
+  data: Array<string | null>;
+
+  /**
+   * One entry for each string that failed. Empty when every string was swapped.
+   */
+  errors: Array<EncryptionSwapResponse.Error>;
+}
+
+export namespace EncryptionSwapResponse {
+  export interface Error {
+    /**
+     * The position of the failed string in the request's data array.
+     */
+    index: number;
+
+    message: string;
+  }
+}
 
 export interface EncryptionDecryptParams {
   /**
@@ -131,11 +187,26 @@ export interface EncryptionEncryptParams {
   'x-qanapi-destination'?: string;
 }
 
+export interface EncryptionSwapParams {
+  /**
+   * Path param: The proxy slug of the encryption configuration the strings were
+   * encrypted with.
+   */
+  proxy: string;
+
+  /**
+   * Body param: The encrypted strings to swap, in any order.
+   */
+  data: Array<string>;
+}
+
 export declare namespace Encryption {
   export {
     type EncryptionDecryptResponse as EncryptionDecryptResponse,
     type EncryptionEncryptResponse as EncryptionEncryptResponse,
+    type EncryptionSwapResponse as EncryptionSwapResponse,
     type EncryptionDecryptParams as EncryptionDecryptParams,
     type EncryptionEncryptParams as EncryptionEncryptParams,
+    type EncryptionSwapParams as EncryptionSwapParams,
   };
 }

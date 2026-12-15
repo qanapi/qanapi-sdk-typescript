@@ -86,11 +86,13 @@ Types:
 
 - <code><a href="./src/resources/v3/encryption.ts">EncryptionDecryptResponse</a></code>
 - <code><a href="./src/resources/v3/encryption.ts">EncryptionEncryptResponse</a></code>
+- <code><a href="./src/resources/v3/encryption.ts">EncryptionSwapResponse</a></code>
 
 Methods:
 
 - <code title="post /v3/encryption/{proxy}/decrypt">client.v3.encryption.<a href="./src/resources/v3/encryption.ts">decrypt</a>(proxy, { ...params }) -> EncryptionDecryptResponse</code>
 - <code title="post /v3/encryption/{proxy}/encrypt">client.v3.encryption.<a href="./src/resources/v3/encryption.ts">encrypt</a>(proxy, { ...params }) -> EncryptionEncryptResponse</code>
+- <code title="post /v3/encryption/{proxy}/swap/{targetProxy}">client.v3.encryption.<a href="./src/resources/v3/encryption.ts">swap</a>(targetProxy, { ...params }) -> EncryptionSwapResponse</code>
 
 ## Classifications
 
@@ -108,55 +110,3 @@ Methods:
 - <code title="get /v3/classifications">client.v3.classifications.<a href="./src/resources/v3/classifications.ts">list</a>({ ...params }) -> ClassificationListResponse</code>
 - <code title="delete /v3/classifications/{classification}">client.v3.classifications.<a href="./src/resources/v3/classifications.ts">delete</a>(classification) -> void</code>
 - <code title="get /v3/classifications/{classification}">client.v3.classifications.<a href="./src/resources/v3/classifications.ts">show</a>(classification) -> ClassificationShowResponse</code>
-
-# V2
-
-## Auth
-
-Types:
-
-- <code><a href="./src/resources/v2/auth.ts">AuthLoginResponse</a></code>
-- <code><a href="./src/resources/v2/auth.ts">AuthLogoutResponse</a></code>
-- <code><a href="./src/resources/v2/auth.ts">AuthRefreshTokenResponse</a></code>
-- <code><a href="./src/resources/v2/auth.ts">AuthRevokeTokenResponse</a></code>
-- <code><a href="./src/resources/v2/auth.ts">AuthUserDetailsResponse</a></code>
-
-Methods:
-
-- <code title="post /v2/auth/login">client.v2.auth.<a href="./src/resources/v2/auth.ts">login</a>({ ...params }) -> AuthLoginResponse</code>
-- <code title="post /v2/auth/logout">client.v2.auth.<a href="./src/resources/v2/auth.ts">logout</a>() -> AuthLogoutResponse</code>
-- <code title="post /v2/auth/refresh">client.v2.auth.<a href="./src/resources/v2/auth.ts">refreshToken</a>() -> AuthRefreshTokenResponse</code>
-- <code title="post /v2/auth/revoke">client.v2.auth.<a href="./src/resources/v2/auth.ts">revokeToken</a>() -> AuthRevokeTokenResponse</code>
-- <code title="get /v2/auth/userdetails">client.v2.auth.<a href="./src/resources/v2/auth.ts">userDetails</a>() -> AuthUserDetailsResponse</code>
-
-## Encrypt
-
-Types:
-
-- <code><a href="./src/resources/v2/encrypt.ts">EncryptEncryptDataResponse</a></code>
-
-Methods:
-
-- <code title="post /v2/encrypt">client.v2.encrypt.<a href="./src/resources/v2/encrypt.ts">encryptData</a>({ ...params }) -> EncryptEncryptDataResponse</code>
-
-## Decrypt
-
-Types:
-
-- <code><a href="./src/resources/v2/decrypt.ts">DecryptDecryptPayloadResponse</a></code>
-
-Methods:
-
-- <code title="post /v2/decrypt">client.v2.decrypt.<a href="./src/resources/v2/decrypt.ts">decryptPayload</a>({ ...params }) -> DecryptDecryptPayloadResponse</code>
-
-## APIKeys
-
-Types:
-
-- <code><a href="./src/resources/v2/api-keys.ts">APIKeyRevokeResponse</a></code>
-- <code><a href="./src/resources/v2/api-keys.ts">APIKeyRotateResponse</a></code>
-
-Methods:
-
-- <code title="patch /v2/api-keys/{apiKey}/revoke">client.v2.apiKeys.<a href="./src/resources/v2/api-keys.ts">revoke</a>(apiKey) -> APIKeyRevokeResponse</code>
-- <code title="patch /v2/api-keys/{apiKey}/rotate">client.v2.apiKeys.<a href="./src/resources/v2/api-keys.ts">rotate</a>(apiKey) -> APIKeyRotateResponse</code>
