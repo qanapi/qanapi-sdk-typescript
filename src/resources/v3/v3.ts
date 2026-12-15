@@ -28,6 +28,8 @@ import {
   EncryptionDecryptResponse,
   EncryptionEncryptParams,
   EncryptionEncryptResponse,
+  EncryptionSwapParams,
+  EncryptionSwapResponse,
 } from './encryption';
 import * as LogsAPI from './logs';
 import {
@@ -185,8 +187,10 @@ export declare namespace V3 {
     Encryption as Encryption,
     type EncryptionDecryptResponse as EncryptionDecryptResponse,
     type EncryptionEncryptResponse as EncryptionEncryptResponse,
+    type EncryptionSwapResponse as EncryptionSwapResponse,
     type EncryptionDecryptParams as EncryptionDecryptParams,
     type EncryptionEncryptParams as EncryptionEncryptParams,
+    type EncryptionSwapParams as EncryptionSwapParams,
   };
 
   export {

@@ -80,4 +80,35 @@ describe('resource encryption', () => {
       'x-qanapi-destination': 'x-qanapi-destination',
     });
   });
+
+  // Mock server tests are disabled
+  test.skip('swap: only required params', async () => {
+    const responsePromise = client.v3.encryption.swap('targetProxy', {
+      proxy: 'proxy',
+      data: [
+        'qanapi:MQ:MDFreWVwc2hkMjE2d2N2dHlyZ3NtbXR0M2M:Un9XLlZVXEhQVK/+MiOAiw:$',
+        'qanapi:MQ:MDFreWVwc2hkOTUwMTkwejUya3I5eHM4OGI:F9ArUSbZ9qrfjX7zN+Fk/Q:$',
+        'qanapi:not-a-valid-encrypted-string',
+      ],
+    });
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  // Mock server tests are disabled
+  test.skip('swap: required and optional params', async () => {
+    const response = await client.v3.encryption.swap('targetProxy', {
+      proxy: 'proxy',
+      data: [
+        'qanapi:MQ:MDFreWVwc2hkMjE2d2N2dHlyZ3NtbXR0M2M:Un9XLlZVXEhQVK/+MiOAiw:$',
+        'qanapi:MQ:MDFreWVwc2hkOTUwMTkwejUya3I5eHM4OGI:F9ArUSbZ9qrfjX7zN+Fk/Q:$',
+        'qanapi:not-a-valid-encrypted-string',
+      ],
+    });
+  });
 });

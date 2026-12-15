@@ -17,7 +17,6 @@ import * as Errors from './core/error';
 import * as Uploads from './core/uploads';
 import * as API from './resources/index';
 import { APIPromise } from './core/api-promise';
-import { V2 } from './resources/v2/v2';
 import { APIKey, Configuration, GoogleGroup, Permission, Role, User, V3, Value } from './resources/v3/v3';
 import { type Fetch } from './internal/builtin-types';
 import { HeadersLike, NullableHeaders, buildHeaders } from './internal/headers';
@@ -42,8 +41,6 @@ export interface ClientOptions {
    * A subdomain from the Qanapi account Settings
    */
   subdomain?: string | undefined;
-
-  bearerToken?: string | null | undefined;
 
   /**
    * Override the default base URL for the API, e.g., "https://api.example.com/v2/"
@@ -120,7 +117,6 @@ export interface ClientOptions {
 export class Qanapi {
   apiKey: string;
   subdomain: string;
-  bearerToken: string | null;
 
   baseURL: string;
   maxRetries: number;
@@ -139,7 +135,6 @@ export class Qanapi {
    *
    * @param {string | undefined} [opts.apiKey=process.env['QANAPI_API_KEY'] ?? undefined]
    * @param {string | undefined} [opts.subdomain=process.env['QANAPI_SUBDOMAIN'] ?? undefined]
-   * @param {string | null | undefined} [opts.bearerToken]
    * @param {string} [opts.baseURL=process.env['QANAPI_BASE_URL'] ?? https://{subdomain}.qanapi.cloud/api] - Override the default base URL for the API.
    * @param {number} [opts.timeout=1 minute] - The maximum amount of time (in milliseconds) the client will wait for a response before timing out.
    * @param {MergedRequestInit} [opts.fetchOptions] - Additional `RequestInit` options to be passed to `fetch` calls.
@@ -152,7 +147,6 @@ export class Qanapi {
     baseURL = readEnv('QANAPI_BASE_URL'),
     apiKey = readEnv('QANAPI_API_KEY'),
     subdomain = readEnv('QANAPI_SUBDOMAIN'),
-    bearerToken = null,
     ...opts
   }: ClientOptions = {}) {
     if (apiKey === undefined) {
@@ -169,7 +163,6 @@ export class Qanapi {
     const options: ClientOptions = {
       apiKey,
       subdomain,
-      bearerToken,
       ...opts,
       baseURL: baseURL || `https://${subdomain}.qanapi.cloud/api`,
     };
@@ -205,7 +198,6 @@ export class Qanapi {
 
     this.apiKey = apiKey;
     this.subdomain = subdomain;
-    this.bearerToken = bearerToken;
   }
 
   /**
@@ -223,7 +215,6 @@ export class Qanapi {
       fetchOptions: this.fetchOptions,
       apiKey: this.apiKey,
       subdomain: this.subdomain,
-      bearerToken: this.bearerToken,
       ...options,
     });
     return client;
@@ -245,18 +236,7 @@ export class Qanapi {
   }
 
   protected async authHeaders(opts: FinalRequestOptions): Promise<NullableHeaders | undefined> {
-    return buildHeaders([await this.apiKeyAuth(opts), await this.bearerAuth(opts)]);
-  }
-
-  protected async apiKeyAuth(opts: FinalRequestOptions): Promise<NullableHeaders | undefined> {
     return buildHeaders([{ 'x-qanapi-authorization': this.apiKey }]);
-  }
-
-  protected async bearerAuth(opts: FinalRequestOptions): Promise<NullableHeaders | undefined> {
-    if (this.bearerToken == null) {
-      return undefined;
-    }
-    return buildHeaders([{ Authorization: `Bearer ${this.bearerToken}` }]);
   }
 
   protected stringifyQuery(query: object | Record<string, unknown>): string {
@@ -772,11 +752,9 @@ export class Qanapi {
   static toFile = Uploads.toFile;
 
   v3: API.V3 = new API.V3(this);
-  v2: API.V2 = new API.V2(this);
 }
 
 Qanapi.V3 = V3;
-Qanapi.V2 = V2;
 
 export declare namespace Qanapi {
   export type RequestOptions = Opts.RequestOptions;
@@ -791,6 +769,4 @@ export declare namespace Qanapi {
     type User as User,
     type Value as Value,
   };
-
-  export { V2 as V2 };
 }

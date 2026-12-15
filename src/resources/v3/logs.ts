@@ -169,6 +169,12 @@ export namespace LogAPIResponse {
     request_id?: string | null;
 
     status_code?: number;
+
+    /**
+     * For a swap request, the configuration the data was encrypted to. Null for other
+     * requests.
+     */
+    target_configuration_id?: number | null;
   }
 
   export interface Link {
@@ -220,9 +226,19 @@ export namespace LogQanapiFlowResponse {
 
     email?: string | null;
 
+    metadata?: Data.Metadata | null;
+
     request_id?: string | null;
 
     type?: string;
+  }
+
+  export namespace Data {
+    export interface Metadata {
+      google_resource_id?: string | null;
+
+      smime_message_id?: string | null;
+    }
   }
 
   export interface Link {
@@ -326,6 +342,12 @@ export namespace LogUnifiedResponse {
       request_id?: string | null;
 
       status_code?: number;
+
+      /**
+       * For a swap request, the configuration the data was encrypted to. Null for other
+       * requests.
+       */
+      target_configuration_id?: number | null;
     }
 
     export interface QanapiFlowLog {
@@ -337,9 +359,19 @@ export namespace LogUnifiedResponse {
 
       email?: string | null;
 
+      metadata?: QanapiFlowLog.Metadata | null;
+
       request_id?: string | null;
 
       type?: string;
+    }
+
+    export namespace QanapiFlowLog {
+      export interface Metadata {
+        google_resource_id?: string | null;
+
+        smime_message_id?: string | null;
+      }
     }
   }
 
