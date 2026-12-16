@@ -21,10 +21,10 @@ export {
   Encryption,
   type EncryptionDecryptResponse,
   type EncryptionEncryptResponse,
-  type EncryptionSwapingResponse,
+  type EncryptionSwapResponse,
   type EncryptionDecryptParams,
   type EncryptionEncryptParams,
-  type EncryptionSwapingParams,
+  type EncryptionSwapParams,
 } from './encryption';
 export {
   Logs,
