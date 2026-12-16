@@ -98,7 +98,7 @@ export class Encryption extends APIResource {
    *
    * @example
    * ```ts
-   * const response = await client.v3.encryption.swaping(
+   * const response = await client.v3.encryption.swap(
    *   'targetProxy',
    *   {
    *     proxy: 'proxy',
@@ -111,11 +111,11 @@ export class Encryption extends APIResource {
    * );
    * ```
    */
-  swaping(
+  swap(
     targetProxy: string,
-    params: EncryptionSwapingParams,
+    params: EncryptionSwapParams,
     options?: RequestOptions,
-  ): APIPromise<EncryptionSwapingResponse> {
+  ): APIPromise<EncryptionSwapResponse> {
     const { proxy, ...body } = params;
     return this._client.post(path`/v3/encryption/${proxy}/swap/${targetProxy}`, { body, ...options });
   }
@@ -125,7 +125,7 @@ export type EncryptionDecryptResponse = { [key: string]: unknown };
 
 export type EncryptionEncryptResponse = { [key: string]: unknown };
 
-export interface EncryptionSwapingResponse {
+export interface EncryptionSwapResponse {
   /**
    * The swapped strings in the same order as the request. A failed string is null.
    */
@@ -134,10 +134,10 @@ export interface EncryptionSwapingResponse {
   /**
    * One entry for each string that failed. Empty when every string was swapped.
    */
-  errors: Array<EncryptionSwapingResponse.Error>;
+  errors: Array<EncryptionSwapResponse.Error>;
 }
 
-export namespace EncryptionSwapingResponse {
+export namespace EncryptionSwapResponse {
   export interface Error {
     /**
      * The position of the failed string in the request's data array.
@@ -187,7 +187,7 @@ export interface EncryptionEncryptParams {
   'x-qanapi-destination'?: string;
 }
 
-export interface EncryptionSwapingParams {
+export interface EncryptionSwapParams {
   /**
    * Path param: The proxy slug of the encryption configuration the strings were
    * encrypted with.
@@ -204,9 +204,9 @@ export declare namespace Encryption {
   export {
     type EncryptionDecryptResponse as EncryptionDecryptResponse,
     type EncryptionEncryptResponse as EncryptionEncryptResponse,
-    type EncryptionSwapingResponse as EncryptionSwapingResponse,
+    type EncryptionSwapResponse as EncryptionSwapResponse,
     type EncryptionDecryptParams as EncryptionDecryptParams,
     type EncryptionEncryptParams as EncryptionEncryptParams,
-    type EncryptionSwapingParams as EncryptionSwapingParams,
+    type EncryptionSwapParams as EncryptionSwapParams,
   };
 }
