@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.0.0](https://github.com/qanapi/qanapi-sdk-typescript/compare/v1.12.0...v2.0.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* remove v2 routes and add v3 swap route
+
+### Features
+
+* remove v2 routes and add v3 swap route ([47bd06f](https://github.com/qanapi/qanapi-sdk-typescript/commit/47bd06f310dc3d1c0a96befeed0324af6bc70359))
+* rename swap route ([52317e5](https://github.com/qanapi/qanapi-sdk-typescript/commit/52317e542b372b0b9a08bd4ca1e893ebab6336bc))
+* rename swap route ([115c4e9](https://github.com/qanapi/qanapi-sdk-typescript/commit/115c4e90443a454e5185dbb84230cec21faadfc9))
+
 ## 1.12.0 (2026-09-07)
 
 Full Changelog: [v1.11.0...v1.12.0](https://github.com/qanapi/qanapi-sdk-typescript/compare/v1.11.0...v1.12.0)
