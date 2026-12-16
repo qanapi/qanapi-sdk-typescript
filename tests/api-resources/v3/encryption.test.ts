@@ -82,8 +82,8 @@ describe('resource encryption', () => {
   });
 
   // Mock server tests are disabled
-  test.skip('swap: only required params', async () => {
-    const responsePromise = client.v3.encryption.swap('targetProxy', {
+  test.skip('swaping: only required params', async () => {
+    const responsePromise = client.v3.encryption.swaping('targetProxy', {
       proxy: 'proxy',
       data: [
         'qanapi:MQ:MDFreWVwc2hkMjE2d2N2dHlyZ3NtbXR0M2M:Un9XLlZVXEhQVK/+MiOAiw:$',
@@ -101,8 +101,8 @@ describe('resource encryption', () => {
   });
 
   // Mock server tests are disabled
-  test.skip('swap: required and optional params', async () => {
-    const response = await client.v3.encryption.swap('targetProxy', {
+  test.skip('swaping: required and optional params', async () => {
+    const response = await client.v3.encryption.swaping('targetProxy', {
       proxy: 'proxy',
       data: [
         'qanapi:MQ:MDFreWVwc2hkMjE2d2N2dHlyZ3NtbXR0M2M:Un9XLlZVXEhQVK/+MiOAiw:$',
